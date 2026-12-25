@@ -1,0 +1,11 @@
+# Логи и локальная конфигурация
+logs/*
+!logs/.gitkeep
+config/db.php
+
+# IDE / OS
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
