@@ -1,0 +1,5 @@
+<h2>Курьеры</h2><p><a class="btn" href="/couriers/create">＋ Добавить курьера</a></p>
+<table><thead><tr><th>ФИО</th><th>Телефон</th><th>Всего заказов</th><th>Доставлено</th><th>Рейтинг</th><th></th></tr></thead><tbody>
+<?php foreach($couriers as $c): ?><tr><td><?= e($c['full_name']) ?></td><td><?= e($c['phone']) ?></td><td><?= (int)$c['total_orders'] ?></td><td><?= (int)$c['delivered_orders'] ?></td><td><?= number_format((float)$c['calculated_rating'],2) ?> / 5</td><td><a href="/couriers/edit/<?= (int)$c['id'] ?>">Изменить</a></td></tr><?php endforeach; ?>
+<?php if(!$couriers): ?><tr><td colspan="6">Курьеров пока нет.</td></tr><?php endif; ?></tbody></table>
+<p class="hint">Рейтинг рассчитывается автоматически: (доставленные заказы / все заказы курьера) × 5. Если заказов нет, рейтинг равен 0.</p>

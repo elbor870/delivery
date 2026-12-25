@@ -1,0 +1,7 @@
+<h2>Заказы</h2><p><a class="btn" href="/orders/create">＋ Новый заказ</a></p>
+<form method="get" action="/orders/list" class="filter"><label>Статус заказа</label><select name="status"><option value="">Все заказы</option>
+<?php foreach (['Новый','В пути','Доставлен','Отменён'] as $s): ?><option value="<?= e($s) ?>" <?= ($status===$s?'selected':'') ?>><?= e($s) ?></option><?php endforeach; ?></select><button class="btn" type="submit">Фильтровать</button> <a href="/orders/list">Сбросить</a></form>
+<table><thead><tr><th>№</th><th>Курьер</th><th>Адрес доставки</th><th>Стоимость</th><th>Статус</th><th>Создан</th><th></th></tr></thead><tbody>
+<?php foreach ($orders as $o): ?><tr><td><?= (int)$o['id'] ?></td><td><?= e($o['courier_name'] ?? 'Не назначен') ?></td><td><?= e($o['delivery_address']) ?></td><td><?= number_format((float)$o['price'],2,'.',' ') ?></td><td><span class="status"><?= e($o['status']) ?></span></td><td><?= e($o['created_at']) ?></td><td><a href="/orders/view/<?= (int)$o['id'] ?>">Открыть</a></td></tr><?php endforeach; ?>
+<?php if (!$orders): ?><tr><td colspan="7">Заказы не найдены.</td></tr><?php endif; ?></tbody></table>
+<p class="hint">Фильтр «В пути» показывает заказы, которые находятся у курьеров.</p>

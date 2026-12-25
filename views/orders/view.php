@@ -1,0 +1,3 @@
+<h2>Заказ №<?= (int)$order['id'] ?></h2><dl class="details"><dt>Курьер</dt><dd><?= e($order['courier_name'] ?? 'Не назначен') ?></dd><dt>Адрес</dt><dd><?= e($order['delivery_address']) ?></dd><dt>Стоимость</dt><dd><?= number_format((float)$order['price'],2,'.',' ') ?></dd><dt>Статус</dt><dd><?= e($order['status']) ?></dd><dt>Создан</dt><dd><?= e($order['created_at']) ?></dd></dl>
+<p><a class="btn" href="/orders/edit/<?= (int)$order['id'] ?>">Редактировать</a> <a href="/orders/list">К списку</a></p>
+<h3>Недавно просмотренные заказы (сессия)</h3><p><?= e(implode(', ', $recent)) ?></p>

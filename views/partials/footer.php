@@ -1,0 +1,1 @@
+<footer>Учебный проект · PHP 8 / MySQL / MVC</footer>

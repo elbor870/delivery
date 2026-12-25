@@ -1,0 +1,1 @@
+<header><div class="container head"><h1><?= e(APP_NAME) ?></h1><nav><a href="/orders/list">Заказы</a><a href="/couriers/list">Курьеры</a><a href="/orders/create">Добавить заказ</a></nav></div></header>
